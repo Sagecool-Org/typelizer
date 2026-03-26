@@ -23,7 +23,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer"
+            "type": "object"
           },
           "title": {
             "type": "object"
@@ -41,7 +41,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer"
+            "type": "number"
           },
           "title": {
             "type": "string"

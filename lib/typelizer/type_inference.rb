@@ -19,12 +19,19 @@ module Typelizer
       return prop unless prop.nested_properties&.any?
 
       typelizes = prop.nested_typelizes || {}
-      inferred = prop.nested_properties.map do |sub_prop|
-        dsl_type = typelizes[sub_prop.column_name.to_sym] || typelizes[sub_prop.name.to_sym]
-        sub_prop
-          .then { |p| dsl_type&.any? ? p.with(**dsl_type) : apply_model_inference(p) }
-          .then { |p| apply_metadata(p) }
-          .then { |p| infer_nested_property_types(p) }
+      inferred = prop.nested_properties.map do |nested_prop|
+        dsl_type = typelizes[nested_prop.column_name.to_sym] || typelizes[nested_prop.name.to_sym]
+
+        if dsl_type&.any?
+          # respect type set using DSL if available
+          nested_prop.with(**dsl_type)
+        elsif prop.type.nil?
+          # only infer nested prop type if the type of the owner prop is unknown
+          apply_model_inference(nested_prop)
+        end
+
+        apply_metadata(nested_prop)
+        infer_nested_property_types(nested_prop)
       end
 
       prop.with(nested_properties: inferred)
