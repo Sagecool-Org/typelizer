@@ -65,6 +65,16 @@
             "type": "string",
             "nullable": true
           },
+          "category": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "news",
+              "article",
+              "blog",
+              null
+            ]
+          },
           "user": {
             "type": "object",
             "properties": {
@@ -84,6 +94,7 @@
         "required": [
           "id",
           "title",
+          "category",
           "user"
         ]
       }
