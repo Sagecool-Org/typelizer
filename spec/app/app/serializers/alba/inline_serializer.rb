@@ -19,7 +19,7 @@ module Alba
 
       has_one :user do
         typelize_from ::User
-        attributes :id, :username
+        attributes :id, :username, :role
       end
     end
   end

@@ -153,15 +153,23 @@ module Typelizer
           # Alba stores with_traits directly in @with_traits, not in @params
           with_traits = attr.instance_variable_get(:@with_traits)
           with_traits = Array(with_traits) if with_traits
+          type = context.interface_for(resource)
+
+          nested_properties = if resource.name.nil?
+            type.properties
+          else
+            []
+          end
 
           Property.new(
             name: name,
-            type: context.interface_for(resource),
+            type: type,
             optional: false,
             nullable: false,
             multi: false, # we override this in typelize_method_transform
             column_name: attr.name.is_a?(Symbol) ? attr.name.name : attr.name,
             with_traits: with_traits,
+            nested_properties: nested_properties,
             **options
           )
         when ::Alba::TypedAttribute

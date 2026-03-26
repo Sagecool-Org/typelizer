@@ -23,7 +23,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "object"
+            "type": "integer"
           },
           "title": {
             "type": "object"
@@ -41,7 +41,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "number"
+            "type": "integer"
           },
           "title": {
             "type": "string"
@@ -83,11 +83,21 @@
               },
               "username": {
                 "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "guest",
+                  "member",
+                  "admin",
+                  "superadmin"
+                ]
               }
             },
             "required": [
               "id",
-              "username"
+              "username",
+              "role"
             ]
           }
         },
